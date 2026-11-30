@@ -21,8 +21,20 @@
     "context": "Editor && (vim_mode == normal || vim_mode == visual)",
     "bindings": {
       "space f": "file_finder::Toggle",
+      "space F": "pane::DeploySearch",
       "space t": "terminal_panel::Toggle",
       "space a": "agent::Toggle",
+      "space w": "pane::CloseActiveItem",
+      "space W": "pane::CloseAllItems",
+      "space e": "project_panel::Toggle",
+      "space b": "workspace::ToggleLeftDock",
+    },
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space b": "workspace::ToggleLeftDock",
+      "space e": "project_panel::Toggle",
     },
   },
   {
@@ -93,6 +105,7 @@
     "context": "Editor",
     "bindings": {
       "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-w": "pane::CloseActiveItem",
     },
   },
   {
@@ -110,13 +123,13 @@
   {
     "context": "Terminal",
     "bindings": {
-      "ctrl-w": ["terminal::SendKeystroke", "ctrl-w"],
       "ctrl-q": null,
       "ctrl-e": "terminal::ToggleViMode",
       "ctrl-w ctrl-q": [
         "terminal::SendKeystroke",
         "plz don't exit my zed instance",
       ],
+      "ctrl-w": "pane::CloseActiveItem",
       "ctrl-p": ["terminal::SendKeystroke", "ctrl-p"],
       "ctrl-n": ["terminal::SendKeystroke", "ctrl-n"],
       "alt-b": ["terminal::SendKeystroke", "alt-b"],
